@@ -1,0 +1,825 @@
+<div class="metodo-studio-page">
+
+  <!-- LOGO -->
+  <img src="https://metodo.studio/wp-content/uploads/2026/01/metodo_colors-2-1.png"
+       class="hero-logo" alt="MÉTODO">
+
+  <!-- NAV -->
+  <nav id="menu">
+    <div class="nav-left">
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="https://metodo.studio/?page_id=1833" >ABOUT</a>
+      <a href="https://metodo.studio/?page_id=1835">SERVICES</a>
+      <a href="https://metodo.studio/?page_id=503">WORKS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- CAROUSEL -->
+  <div class="carousel-wrapper" id="carousel">
+
+    <!-- HOME -->
+    <section id="home" class="carousel-section active"></section>
+
+    <!-- ABOUT -->
+    <section id="about" class="carousel-section">
+      <div class="content-layout">
+        <div class="content-wrapper animate-up">
+          <p>
+      We're not a one-size-fits-all agency. We're a creative boutique studio by choice: small on purpose, big on ideas.
+      Being a boutique means we stay personal, nimble, and hands-on. Every brand we touch gets our full attention and a tailor-made approach.
+          </p>
+        </div>
+      </div>
+      <div class="scroll-label">SCROLL</div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="carousel-section">
+      <div class="content-layout">
+        <div class="content-wrapper animate-up">
+          <div class="services-layout">
+            <div class="services-list">
+              <p class="service-item" data-side="left">Brand Strategy</p>
+              <p class="service-item" data-side="right">Brand & Editorial Content</p>
+              <p class="service-item" data-side="left">Events & Experiential</p>
+              <p class="service-item" data-side="right">Web Design (UI / UX)</p>
+              <p class="service-item" data-side="left">Management</p>
+              <p class="service-item" data-side="right">Production Services</p>
+              <p class="service-item" data-side="left">AI</p>
+            </div>
+
+            <div class="services-text">
+              <h3 class="service-final" data-side="center"><a href="">Here's what that looks like in practice</a></h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-label">SCROLL</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="carousel-section">
+      <div class="content-layout">
+        <div class="content-wrapper animate-up">
+          <p><a href="mailto:hello@metodo.studio">hello@metodo.studio</a></p>
+        </div>
+      </div>
+      
+      <!-- FOOTER CON POLÍTICAS DE PRIVACIDAD Y COOKIES -->
+      <footer>
+        <div class="copyright">© MÉTODO Studio</div>
+        <div class="social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
+          <a href="mailto:hello@metodo.studio">CONTACT</a>
+        </div>
+        <div class="legal-links">
+          <a href="/privacy-policy">PRIVACY POLICY</a>
+          <a href="/cookies">COOKIES</a>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- CSS -->
+  <style>
+    .metodo-studio-page {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; font-family:Helvetica Neue, Arial; overflow:hidden; }
+    
+    /* LOGO */
+    .hero-logo {
+      position:fixed;
+      top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:80vw; max-width:900px;
+      mix-blend-mode:difference;
+      transition:.8s;
+      z-index:999;
+      pointer-events:none;
+    }
+    
+    body.scrolled .hero-logo {
+      top:10px; left:20px;
+      width:120px;
+      transform:none;
+    }
+    
+    /* NAV */
+    #menu {
+      position:fixed;
+      top:0; right:0;
+      padding:20px 40px;
+      z-index:1000;
+      color:white;
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:20px;
+      transition: color .3s ease;
+    }
+    
+    .nav-links {
+      display:flex;
+      align-items:center;
+    }
+    
+    #menu a {
+      margin-left:30px;
+      text-decoration:none;
+      color:inherit;
+      font-size:.85rem;
+      letter-spacing:1px;
+      transition: color .3s ease;
+    }
+    
+    /* color CH*/
+    /* Configuración de colores generales según el fondo de la sección */
+    body.about-active #menu a {
+      color: #c86a9a; 
+      font-weight: normal;
+    }
+    
+    body.services-active #menu a {
+      color: #1f1735;
+      font-weight: normal;
+    }
+    
+    body.contact-active #menu a {
+      color: #c86a9a;
+      font-weight: normal;
+    }
+
+    /* Highlight del link activo específico */
+    body.about-active #menu a[href="#about"],
+    body.services-active #menu a[href="#services"],
+    body.contact-active #menu a[href="#contact"] {
+      font-weight: bold;
+    }
+    
+    /* HAMBURGER */
+    .hamburger {
+      width:30px;
+      height:22px;
+      display:none;
+      flex-direction:column;
+      justify-content:space-between;
+      cursor:pointer;
+    }
+    
+    .hamburger span {
+      height:3px;
+      width:100%;
+      background:currentColor;
+      border-radius:2px;
+    }
+    
+    /* NAV RESPONSIVE */
+    @media(max-width:768px){
+      #menu {
+        padding:20px;
+      }
+    
+      .nav-links {
+        position:fixed;
+        top:0;
+        right:0;
+        height:100vh;
+        width:250px;
+        background:rgba(0,0,0,0.85);
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        transform:translateX(100%);
+        transition:transform .3s ease;
+      }
+    
+      .nav-links.active {
+        transform:translateX(0);
+      }
+    
+      #menu a {
+        margin:20px 0;
+        font-size:1.2rem;
+      }
+    
+      .hamburger {
+        display:flex;
+      }
+    }
+    
+    /* CAROUSEL - ARREGLADO: Quitamos scroll horizontal */
+    .carousel-wrapper {
+      height:100vh;
+      overflow-y:auto;
+      overflow-x:hidden; /* ← SOLUCIÓN: Evita scroll horizontal */
+      scroll-snap-type:y mandatory;
+    }
+    
+    .carousel-section {
+      height:100vh;
+      scroll-snap-align:start;
+      position:relative;
+      display:flex;
+      align-items:center;
+      padding-left:10px;
+    }
+    
+    #about {
+      background:#1f1735; color:#c86a9a;
+    }
+    #services { 
+      background:#c86a9a; 
+      color:#1f1735;
+    }
+    #contact { background:#ba2b39; color:#c86a9a; text-align: center; }
+    
+    /* CONTENT LAYOUT (DESKTOP/TABLET) */
+    .content-layout {
+      width:100%;
+      display:flex;
+      flex-direction: row;
+      align-items:center;
+    }
+    
+    /* CONTENT WRAPPER */
+    .content-wrapper {
+      width: 100%;
+      height: 100%;
+      transition:.8s;
+      text-align:left;
+    }
+    
+    .carousel-section.active .content-wrapper,
+    .carousel-section.active .animate-up {
+      opacity:1;
+      transform:translateY(0);
+    }
+    
+    /* TEXT STYLE */
+    .content-wrapper p {
+      line-height:1;
+      font-size: clamp(4.6vw, 2vw, 1.15rem);
+      max-width: 70%;
+      letter-spacing: 0.02em;
+      opacity: 0.95; 
+      margin:0;
+      padding: 0;
+      word-spacing: 5px;
+    }
+
+    /* LETTER REVEAL ANIMATION (Studio Gusto Style) */
+    .reveal-text {
+      color: rgba(200, 106, 154, 0.2); /* Base "shadow" color (low opacity pink) */
+      transition: color 0.5s ease;
+    }
+
+    .reveal-text span {
+      display: inline-block;
+      opacity: 0.3; /* Characters slightly visible initially as part of the "shadow" */
+      transform: translateY(5px);
+      transition: opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;
+      white-space: pre;
+    }
+
+    .reveal-text.visible span {
+      opacity: 1;
+      transform: translateY(0);
+      color: #c86a9a; /* Final solid pink color */
+    }
+    
+    /* SERVICES */
+    .services-layout {
+      display:flex;
+      flex-direction: column;
+    }
+    
+    /* ANIMACIONES PARA SERVICES */
+    .service-item, .service-final {
+      opacity: 1;
+      transition: transform 0.5s ease;
+      will-change: transform;
+    }
+    
+    /* Posiciones fuera de pantalla para desktop */
+    .service-item[data-side="left"] {
+      transform: translateX(-100vw); /* Fuera de pantalla a la izquierda */
+    }
+    
+    .service-item[data-side="right"] {
+      transform: translateX(100vw); /* Fuera de pantalla a la derecha */
+    }
+    
+    .service-final[data-side="center"] {
+      transform: translateX(100vw); /* MOVIDO a la DERECHA */
+    }
+    
+    /* Posiciones originales cuando la sección está activa */
+    .carousel-section.active .service-item,
+    .carousel-section.active .service-final {
+      transform: translateX(0) translateY(0);
+    }
+    
+    .services-list p {
+      margin-bottom:.4rem;
+      /* Igual que About section */
+      font-size: clamp(4.6vw, 2vw, 1.15rem); 
+      text-align:left;
+      line-height: 1.1;
+    }
+    
+    .services-text h3 {
+      /* Texto MÁS GRANDE y adaptable */
+      font-size: clamp(1.2rem, 3vw, 2.5rem);
+      margin-bottom:1rem;
+      text-align: left;
+    }
+    
+    /* SCROLL LABEL */
+    .scroll-label {
+      position:absolute;
+      bottom:25px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:.65rem;
+      letter-spacing:2px;
+      opacity:.6;
+    }
+    
+    /* FOOTER ACTUALIZADO CON ENLACES LEGALES */
+    footer {
+      background-color: #ba2b39; /* Mismo color que Contact */
+      position: absolute;
+      bottom: 0; /* Pegado al fondo */
+      left: 0;
+      width: 100%;
+      padding: 20px 40px; /* Ajuste de padding */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      opacity: 1;
+      z-index: 10;
+    }
+    
+    footer > div {
+      color: #c86a9a; /* Color rosa unificado */
+      font-weight: bold; /* Negritas para todo */
+    }
+    
+    footer .copyright {
+      font-size: 0.85rem;
+      opacity: 1;
+      color: #c86a9a; 
+      font-weight: bold;
+    }
+    
+    footer .social {
+      display: flex;
+      gap: 20px;
+    }
+    
+    footer .social a {
+      color: #c86a9a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      opacity: 1;
+      font-weight: bold;
+      transition: opacity 0.3s ease;
+    }
+    
+    footer .social a:hover {
+      opacity: 0.8;
+    }
+    
+    /* ENLACES LEGALES */
+    footer .legal-links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    footer .legal-links a {
+      color: #c86a9a !important; 
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold; /* Negritas */
+      opacity: 1 !important;
+      letter-spacing: 1px;
+      transition: opacity 0.3s ease;
+    }
+    
+    footer .legal-links a:hover {
+      opacity: 0.8 !important;
+    }
+    
+    a { color:inherit; text-decoration:none; }
+    
+    /* MOBILE */
+    @media(max-width:768px){
+      .carousel-wrapper {
+        height:100vh;
+        scroll-snap-type:y mandatory;
+      }
+    
+      .carousel-section {
+        height:100vh;
+        min-height:100vh;
+        padding:40px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+        justify-content:center;
+      }
+    
+      .content-layout {
+        grid-template-columns: 1fr;
+        gap:20px;
+        padding-right: 0;
+      }
+    
+      .content-wrapper {
+        max-width: 100%;
+        padding: 0;
+        text-align:left;
+      }
+      
+      /* Posiciones fuera de pantalla para móvil */
+      .service-item[data-side="left"],
+      .service-item[data-side="right"] {
+        transform: translateY(100vh); /* Fuera de pantalla abajo */
+        text-align: left !important;
+      }
+      
+      .service-final[data-side="center"] {
+        transform: translateY(100px);
+      }
+      
+      /* Posiciones originales en móvil cuando la sección está activa */
+      .carousel-section.active .service-item,
+      .carousel-section.active .service-final {
+        transform: translateY(0);
+      }
+    
+      .services-list p {
+        /* Igual que About en mobile */
+        font-size: 0.9rem;
+        text-align:left;
+      }
+    
+      .services-text h3 {
+        font-size: 1.3rem;
+        text-align: left;
+      }
+    
+      .content-wrapper p {
+        font-size: 0.9rem;
+        line-height:1.6;
+      }
+    
+      .scroll-label {
+        display:none;
+      }
+      
+      /* FOOTER EN MÓVIL */
+      footer {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 20px;
+        text-align: center;
+        bottom: 40px;
+      }
+      
+      footer .social {
+        gap: 25px;
+        order: 1;
+      }
+      
+      footer .legal-links {
+        gap: 25px;
+        order: 2;
+        margin-top: 10px;
+      }
+      
+      footer .copyright {
+        order: 3;
+        margin-top: 10px;
+      }
+      
+      /* Ajustes de tamaño para móvil */
+      footer .social a,
+      footer .legal-links a,
+      footer .copyright {
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* PARA PANTALLAS MÁS PEQUEÑAS */
+    @media(max-width:480px){
+      footer .social,
+      footer .legal-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sections = document.querySelectorAll(".carousel-section");
+      const carousel = document.getElementById("carousel");
+      const serviceItems = document.querySelectorAll('.service-item');
+      const serviceFinal = document.querySelector('.service-final');
+      
+      let isAnimating = false;
+      let lastScrollTop = 0;
+      
+      // Función para calcular qué tan centrada está la sección SERVICES
+      function calculateCenteredProgress() {
+        const servicesSection = document.getElementById('services');
+        const servicesRect = servicesSection.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const windowWidth = window.innerWidth;
+        
+        // Si la sección no está visible, progreso = 0
+        if (servicesRect.bottom < 0 || servicesRect.top > windowHeight) {
+          return 0;
+        }
+        
+        // Calculamos la distancia del centro de la sección al centro de la ventana
+        const sectionCenterY = servicesRect.top + servicesRect.height / 2;
+        const windowCenterY = windowHeight / 2;
+        
+        // Distancia vertical del centro (valor absoluto)
+        const distanceY = Math.abs(sectionCenterY - windowCenterY);
+        
+        // El progreso es 1 cuando está perfectamente centrado, 0 cuando está a más de la mitad de la ventana
+        let progress = 1 - (distanceY / (windowHeight / 2));
+        progress = Math.max(0, Math.min(1, progress));
+        
+        return progress;
+      }
+      
+      // Función para animar elementos basados en qué tan centrada está la sección
+      function animateOnScroll() {
+        if (isAnimating) return;
+        isAnimating = true;
+        
+        requestAnimationFrame(() => {
+          const servicesSection = document.getElementById('services');
+          const servicesRect = servicesSection.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          const windowWidth = window.innerWidth;
+          
+          // Solo animar si la sección SERVICES está al menos parcialmente visible
+          if (servicesRect.top < windowHeight && servicesRect.bottom > 0) {
+            const centeredProgress = calculateCenteredProgress();
+            
+            // Para desktop
+            if (windowWidth > 768) {
+              serviceItems.forEach((item, index) => {
+                const side = item.getAttribute('data-side');
+                
+                // Progreso escalonado para cada elemento
+                let itemProgress = centeredProgress * (serviceItems.length + 1) - index;
+                itemProgress = Math.max(0, Math.min(1, itemProgress));
+                
+                if (side === 'left') {
+                  const startX = -100; // Comienza desde fuera de pantalla izquierda
+                  const currentX = startX * (1 - itemProgress);
+                  item.style.transform = `translateX(${currentX}vw)`;
+                } else if (side === 'right') {
+                  const startX = 100; // Comienza desde fuera de pantalla derecha
+                  const currentX = startX * (1 - itemProgress);
+                  item.style.transform = `translateX(${currentX}vw)`;
+                }
+                
+                // Solo opacidad para suavizar la entrada
+                item.style.opacity = itemProgress;
+              });
+              
+              // Animar el elemento final
+              if (serviceFinal) {
+                let finalProgress = centeredProgress * (serviceItems.length + 2) - (serviceItems.length + 1);
+                finalProgress = Math.max(0, Math.min(1, finalProgress));
+                // AUMENTADO: Distancia de inicio mucho mayor
+                const startX = 100; // 100vw (Derecha)
+                const currentX = startX * (1 - finalProgress);
+                serviceFinal.style.transform = `translateX(${currentX}vw)`;
+                serviceFinal.style.opacity = finalProgress;
+              }
+            } 
+            // Para móvil
+            else {
+              serviceItems.forEach((item, index) => {
+                // Progreso escalonado
+                let itemProgress = centeredProgress * (serviceItems.length + 1) - index;
+                itemProgress = Math.max(0, Math.min(1, itemProgress));
+                
+                const startY = 100; // Comienza desde fuera de pantalla abajo
+                const currentY = startY * (1 - itemProgress);
+                item.style.transform = `translateY(${currentY}vh)`;
+                item.style.opacity = itemProgress;
+              });
+              
+              // Animar el elemento final en móvil
+              if (serviceFinal) {
+                let finalProgress = centeredProgress * (serviceItems.length + 2) - (serviceItems.length + 1);
+                finalProgress = Math.max(0, Math.min(1, finalProgress));
+                const startY = 100;
+                const currentY = startY * (1 - finalProgress);
+                serviceFinal.style.transform = `translateY(${currentY}px)`;
+                serviceFinal.style.opacity = finalProgress;
+              }
+            }
+            
+            // Forzar posición original cuando esté perfectamente centrado
+            if (centeredProgress === 1) {
+              serviceItems.forEach(item => {
+                item.style.transform = 'translateX(0)';
+                item.style.opacity = '1';
+              });
+              
+              if (serviceFinal) {
+                serviceFinal.style.transform = 'translateY(0)'; // Reset a 0 (funciona para X e Y)
+                serviceFinal.style.transform = 'translateX(0)';
+                serviceFinal.style.opacity = '1';
+              }
+            }
+          } else {
+            // Si la sección no está visible, resetear animaciones
+            serviceItems.forEach(item => {
+              const side = item.getAttribute('data-side');
+              if (windowWidth <= 768) {
+                item.style.transform = 'translateY(100vh)';
+              } else {
+                if (side === 'left') {
+                  item.style.transform = 'translateX(-100vw)';
+                } else if (side === 'right') {
+                  item.style.transform = 'translateX(100vw)';
+                }
+              }
+              item.style.opacity = '1';
+            });
+            
+            if (serviceFinal) {
+              // Resetear a posición lejana (derecha en desktop)
+              if (windowWidth > 768) {
+                  serviceFinal.style.transform = 'translateX(100vw)';
+              } else {
+                  serviceFinal.style.transform = 'translateY(100vh)';
+              }
+              serviceFinal.style.opacity = '1';
+            }
+          }
+          
+          isAnimating = false;
+        });
+      }
+      
+      // Optimizar el evento de scroll
+      function throttle(callback, limit) {
+        let waiting = false;
+        return function() {
+          if (!waiting) {
+            callback.apply(this, arguments);
+            waiting = true;
+            setTimeout(() => {
+              waiting = false;
+            }, limit);
+          }
+        }
+      }
+      
+      // Escuchar scroll en el carrusel
+      carousel.addEventListener('scroll', throttle(animateOnScroll, 16));
+      
+      // Ejecutar al cargar
+      animateOnScroll();
+      
+      // También animar al redimensionar
+      window.addEventListener('resize', animateOnScroll);
+      
+      function update(){
+        sections.forEach(sec=>{
+          const r = sec.getBoundingClientRect();
+          const active = r.top < innerHeight/2 && r.bottom > innerHeight/2;
+          sec.classList.toggle("active", active);
+          
+          // CAMBIO DE CLASE EN BODY SEGÚN SECCIÓN ACTIVA
+          if(active){
+            document.body.classList.remove("about-active", "services-active", "contact-active");
+            if(sec.id === "about") {
+              document.body.classList.add("about-active");
+              const aboutText = sec.querySelector('p');
+              if(aboutText) {
+                // Initialize split text if not done
+                if(!aboutText.classList.contains('reveal-text')) {
+                  const text = aboutText.innerText;
+                  aboutText.innerHTML = '';
+                  aboutText.classList.add('reveal-text');
+                  const frag = document.createDocumentFragment();
+                  text.split('').forEach((char) => {
+                    const span = document.createElement('span');
+                    span.textContent = char;
+                    frag.appendChild(span);
+                  });
+                  aboutText.appendChild(frag);
+                }
+
+                // CONTINUOUS SCROLL SYNC
+                const spans = aboutText.querySelectorAll('span');
+                const totalSpans = spans.length;
+                
+                // Calculate progress: how much of the section's movement is complete
+                // We want the text to reveal as the section moves from bottom to top
+                const sectionRect = sec.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                // progress = 0 when section top is at windowHeight
+                // progress = 1 when section top is at 0
+                // progress = 0 when section top is at windowHeight
+                // progress = 1 when section top is at 0
+                // AJUSTE: Usamos el cálculo original pero con un pequeño offset para asegurar que se complete
+                // Volvemos a mostrar el texto "fantasma" siempre (opacity base más alta)
+                let progress = 1 - (sectionRect.top / windowHeight) + 0.1;
+                progress = Math.max(0, Math.min(1.3, progress)); 
+
+                spans.forEach((span, i) => {
+                  // Each span reveals at a specific point in the progress
+                  const startDelay = i / totalSpans;
+                  const endDelay = (i + 15) / totalSpans; // Más suave, ventana más amplia
+                  
+                  let charProgress = (progress - startDelay) / (endDelay - startDelay);
+                  charProgress = Math.max(0, Math.min(1, charProgress));
+                  
+                  // Map progress to opacity and transform
+                  // Base opacity 0.3 para que se vea la "sombra" siempre
+                  span.style.opacity = 0.3 + (charProgress * 0.7);
+                  
+                  // Movimiento suave hacia arriba
+                  span.style.transform = `translateY(${(1 - charProgress) * 10}px)`;
+                  
+                  // Smoothly transition color
+                  const pink = [200, 106, 154]; // #c86a9a
+                  // Shadow opacity base 0.3
+                  const shadowOpacity = 0.3 + (charProgress * 0.7);
+                  span.style.color = `rgba(${pink[0]}, ${pink[1]}, ${pink[2]}, ${shadowOpacity})`;
+                });
+              }
+            }
+            if(sec.id === "services") document.body.classList.add("services-active");
+            if(sec.id === "contact") document.body.classList.add("contact-active");
+          }
+          
+          if(active && sec.id !== "home") document.body.classList.add("scrolled");
+          if(active && sec.id === "home") document.body.classList.remove("scrolled");
+        });
+      }
+      
+      // ACTUALIZA AL HACER SCROLL
+      carousel.addEventListener("scroll", update);
+      update();
+      
+      // HAMBURGER
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+      
+      // CLOSE MENU WHEN CLICK A LINK
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+      
+      // CHANGE TAB TITLE AND FAVICON WHEN USER LEAVES PAGE
+      const originalTitle = document.title;
+      
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          document.title = "📌 Pide tu página web";
+        } else {
+          document.title = originalTitle;
+        }
+      });
+    });
+  </script>
+
+</div>
